@@ -20,8 +20,8 @@ HEADERS = chart.h doctest.h
 
 # list .cpp files here according to main program, tests, or both
 PROGRAM_FILES = main.cpp
-TEST_FILES = tests.cpp chart.cpp
-SHARED_FILES = 
+TEST_FILES = tests.cpp 
+SHARED_FILES = chart.cpp
 
 .PHONY: all
 all: program.exe tests.exe
