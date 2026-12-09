@@ -1,3 +1,3 @@
 #include <vector>
 
-double vecHighest(vector<int> vec);
+double vecHighest(std::vector<int> vec);
