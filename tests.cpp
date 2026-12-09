@@ -1,5 +1,8 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
+#include "chart.h"
 #include "doctest.h"
+#include <vector>
+using namespace std;
 
 using doctest::Approx;
 
@@ -32,22 +35,11 @@ TEST_CASE("squareDifference")
   CHECK(answer3 == 16);
 }
 
-TEST_CASE("distance")
+TEST_CASE("vecHighest")
 {
-  int x1 = 0, y1 = 0;
-  int x2 = 3, y2 = 4;
-  int x3 = -2, y3 = -2;
-
+  vector<int> vec = {2, 6, 4, 9, 20, 16};
   // Approx sees if a double value is "close enough" to believe that any
   // difference is based on rounding error.  Always test doubles using
   // Approx.  It only exists in unit tests---do not use in normal code.
-  CHECK(distance(x1, y1, x2, y2) == Approx(5.0));
-
-  // Check reverse direction
-  CHECK(distance(x2, y2, x1, y1) == Approx(5.0));
-
-  // Test some negative coordinate values
-  double answer2 = distance(x1, y1, x3, y3);
-  double answer2Desired = 2 * sqrt(2);
-  CHECK(answer2 == Approx(answer2Desired));
+  CHECK(vecHighest(vec) == 20);
 }
